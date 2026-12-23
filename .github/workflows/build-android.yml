@@ -28,8 +28,13 @@ jobs:
       - name: Analyze
         run: flutter analyze
 
-      - name: Build release APK
-        run: flutter build apk --release
+      - name: Build release APK with Gradle
+        run: cd android && ./gradlew assembleRelease
+
+      - name: Locate release APK
+        run: |
+          find build -type f -name '*.apk' -print
+          test -f build/app/outputs/flutter-apk/app-release.apk
 
       - uses: actions/upload-artifact@v4
         with:
