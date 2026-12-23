@@ -1,5 +1,17 @@
 pluginManagement {
-    def flutterSdkPath = new File("/vol1/@appshare/octop-native/data/.octop/agents/alan/flutter-sdk").getAbsolutePath()
+    def flutterSdkPath = {
+        def properties = new Properties()
+        def localPropertiesFile = rootProject.file("local.properties")
+        if (localPropertiesFile.exists()) {
+            localPropertiesFile.withInputStream { properties.load(it) }
+        }
+        def sdkPath = properties.getProperty("flutter.sdk")
+        if (sdkPath == null) {
+            sdkPath = System.getenv("FLUTTER_ROOT")
+        }
+        assert sdkPath != null : "flutter.sdk or FLUTTER_ROOT must be set"
+        return sdkPath
+    }()
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
