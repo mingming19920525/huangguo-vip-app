@@ -109,7 +109,7 @@ class _HomePageState extends State<HomePage> {
           }
         }
       } catch (e) {
-        print('API error: $e');
+        debugPrint('API error: $e');
         continue;
       }
     }
@@ -410,7 +410,7 @@ class _DetailPageState extends State<DetailPage> {
         }
       }
     } catch (e) {
-      print('Detail error: $e');
+      debugPrint('Detail error: $e');
       setState(() => _loading = false);
     }
   }
