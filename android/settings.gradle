@@ -1,7 +1,7 @@
 pluginManagement {
     def flutterSdkPath = {
         def properties = new Properties()
-        def localPropertiesFile = rootProject.file("local.properties")
+        def localPropertiesFile = new File(rootDir, "local.properties")
         if (localPropertiesFile.exists()) {
             localPropertiesFile.withInputStream { properties.load(it) }
         }
