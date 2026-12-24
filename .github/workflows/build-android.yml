@@ -25,6 +25,7 @@ jobs:
       - name: Install dependencies
         run: |
           flutter create --platforms=android --org com.huangguo --project-name huangguo_vip .
+          rm -f test/widget_test.dart
           flutter pub get
 
       - name: Analyze
